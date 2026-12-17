@@ -1,0 +1,8 @@
+[functions.cloudinary-delete]
+verify_jwt = true
+
+[functions.image-enhancer]
+verify_jwt = true
+
+[functions.image-alt-suggestion]
+verify_jwt = true

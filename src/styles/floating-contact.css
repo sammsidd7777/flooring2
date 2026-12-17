@@ -1,0 +1,157 @@
+.floating-contact {
+  position: fixed;
+  z-index: 110;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 126px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.floating-contact__trigger,
+.floating-contact__popup {
+  pointer-events: auto;
+}
+
+.floating-contact__trigger {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d4af37;
+  border-radius: 50%;
+  color: #e4c65e;
+  background: #211f1a;
+  box-shadow: 0 7px 20px rgba(30, 26, 22, 0.3);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.floating-contact__trigger:hover {
+  transform: translateY(-2px);
+  border-color: #f0d26c;
+  color: #f0d26c;
+  background: #302e29;
+  box-shadow: 0 10px 24px rgba(30, 26, 22, 0.36);
+}
+
+.floating-contact__popup {
+  width: min(220px, calc(100vw - 24px));
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  color: #f7f5ef;
+  background: #211f1a;
+  box-shadow: 0 14px 36px rgba(20, 18, 15, 0.38);
+}
+
+.floating-contact__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+}
+
+.floating-contact__eyebrow {
+  margin: 0 0 3px;
+  color: #d4af37;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.floating-contact__header h2 {
+  margin: 0;
+  color: #f7f5ef;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.floating-contact__close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #d7d0bc;
+  background: transparent;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.floating-contact__close:hover {
+  border-color: #d4af37;
+  color: #f0d26c;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.floating-contact__options {
+  display: grid;
+  gap: 6px;
+  padding-top: 9px;
+}
+
+.floating-contact__option {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  border: 1px solid rgba(212, 175, 55, 0.46);
+  color: #f7f5ef;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.floating-contact__option svg {
+  flex: 0 0 auto;
+  color: #d4af37;
+}
+
+.floating-contact__option:hover {
+  border-color: #e7c75a;
+  color: #fffefa;
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.floating-contact :focus-visible {
+  outline: 2px solid #f0d26c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .floating-contact {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 118px);
+  }
+
+  .floating-contact__popup {
+    max-height: calc(100dvh - 160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact__trigger,
+  .floating-contact__close,
+  .floating-contact__option {
+    transition-duration: 0.01ms;
+  }
+}

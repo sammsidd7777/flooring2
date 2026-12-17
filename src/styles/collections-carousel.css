@@ -1,0 +1,193 @@
+.editorial-site .collection-carousel__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.editorial-site .collection-carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.editorial-site .collection-carousel__controls button {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(48, 46, 41, 0.26);
+  color: #302e29;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.editorial-site .collection-carousel__controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #8c806f;
+  color: #f7f5ef;
+  background: #302e29;
+}
+
+.editorial-site .collection-carousel__controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editorial-site .collection-carousel__controls span {
+  min-width: 42px;
+  color: #746957;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  text-align: center;
+}
+
+.editorial-site .collection-carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.editorial-site .collection-carousel__viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.editorial-site .collection-carousel__viewport:focus-visible {
+  outline: 2px solid #8c806f;
+  outline-offset: 5px;
+}
+
+.editorial-site .collection-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.editorial-site .collection-tile {
+  flex: 0 0 calc(25% - 9px);
+}
+
+.editorial-site .collection-grid--few-items .collection-tile {
+  flex: 1 1 0;
+}
+
+.editorial-site .collection-tile::before {
+  position: absolute;
+  z-index: 2;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: border-color 220ms ease, opacity 220ms ease;
+}
+
+.editorial-site .collection-tile:hover::before,
+.editorial-site .collection-tile:focus-within::before {
+  border-color: rgba(212, 175, 55, 0.82);
+  opacity: 1;
+}
+
+.editorial-site .collection-tile__link::after {
+  opacity: 0.86;
+  transition: opacity 240ms ease;
+}
+
+.editorial-site .collection-tile__link:hover::after,
+.editorial-site .collection-tile__link:focus-visible::after {
+  opacity: 1;
+}
+
+.editorial-site .collection-tile__content {
+  transition: transform 220ms ease;
+}
+
+.editorial-site .collection-tile__link:hover .collection-tile__content,
+.editorial-site .collection-tile__link:focus-visible .collection-tile__content {
+  transform: translateY(-4px);
+}
+
+.editorial-site .collection-tile__image {
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    opacity 240ms ease;
+}
+
+.editorial-site .collection-carousel__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  min-height: 3px;
+  margin-top: 16px;
+}
+
+.editorial-site .collection-carousel__indicator {
+  width: 16px;
+  height: 2px;
+  background: rgba(140, 128, 111, 0.42);
+  transition: width 240ms ease, background-color 240ms ease;
+}
+
+.editorial-site .collection-carousel__indicator.is-active {
+  width: 28px;
+  background: #b3922e;
+}
+
+.editorial-site .collection-carousel :focus-visible {
+  outline: 2px solid #8c806f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1020px) {
+  .editorial-site .collection-tile {
+    flex-basis: calc(50% - 6px);
+  }
+}
+
+@media (max-width: 700px) {
+  .editorial-site .collection-carousel__header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .editorial-site .collection-carousel__controls {
+    gap: 5px;
+  }
+
+  .editorial-site .collection-carousel__controls button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .editorial-site .collection-grid {
+    gap: 9px;
+  }
+
+  .editorial-site .collection-tile {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-site .collection-carousel__controls button,
+  .editorial-site .collection-carousel__indicator,
+  .editorial-site .collection-tile::before,
+  .editorial-site .collection-tile__link::after,
+  .editorial-site .collection-tile__image,
+  .editorial-site .collection-tile__content {
+    transition-duration: 0.01ms !important;
+  }
+
+  .editorial-site .collection-tile__link:hover .collection-tile__image,
+  .editorial-site .collection-tile__link:focus-visible .collection-tile__image {
+    transform: none;
+  }
+}
