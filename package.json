@@ -4,9 +4,9 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "node server/dev.mjs",
-    "start": "node server/index.js",
+    "build": "node init && vite build",
+    "dev": "node init && node server/dev.mjs",
+    "start": "node init && node server/index.js",
     "test:assistant": "node --test server/assistant.test.js",
     "test:seo": "node --test server/seo.test.js"
   },
